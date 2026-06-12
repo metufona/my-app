@@ -15,11 +15,20 @@ return new class extends Migration
             $table->id();
             $table->foreignId('owner_user_id')->nullable()->constrained('users')->nullOnDelete();
             $table->foreignId('source_card_id')->nullable()->constrained('cards')->nullOnDelete();
-            $table->enum('type', ['skill', 'spell']);
+            $table->string('type');
             $table->string('name');
             $table->string('short_description')->nullable();
             $table->text('description');
-            $table->json('metadata')->nullable();
+            $table->integer('level');
+            $table->text('casting_time');
+
+            
+            $table->text('range');
+            $table->text('components');
+            $table->text('duration');
+            $table->text('damage');
+
+
             $table->boolean('is_official')->default(false);
             $table->timestamps();
 
